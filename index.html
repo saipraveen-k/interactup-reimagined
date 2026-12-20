@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InteractUp redesign</title>
+<meta name="claude:search" content="A reimagined website concept for InteractUp, a free youth community for public speaking, debate, leadership and live projects. Visitors try a 30-second impromptu speaking booth, filter programmes, take a short quiz to find their circle and browse paths for students, colleges, partners and founders. Dark, minimal product-style design with a spotlight motif and a command palette.">
+<meta name="description" content="InteractUp is a free community where students, professionals and founders practise speaking, lead live projects and grow together across 45+ campuses.">
+<meta name="theme-color" content="#08080a">
+<meta property="og:title" content="InteractUp: start before you feel ready">
+<meta property="og:description" content="A free community for speaking, leadership and real projects across 45+ campuses. Try the 30-second Speak Booth.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff4d2e'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3EiU%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fafaf9,#08080a);--bg2:light-dark(#f1f0ee,#0f0f12);--card:light-dark(#ffffff,#131317);
+--ink:light-dark(#111113,#ededef);--mute:light-dark(#5c5c66,#9a9aa5);--line:light-dark(#e3e2df,#232329);
+--acc:#ff4d2e;--acc2:light-dark(#d93a1c,#ff6b4f);--on:#fff;--glow:light-dark(rgba(255,77,46,.10),rgba(255,77,46,.16))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,ui-sans-serif,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.02em}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.02;letter-spacing:-.035em}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08}
+h3{font-size:19px;line-height:1.3}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.mute{color:var(--mute)}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:500;transition:border-color .15s,background .15s,transform .15s}
+button:hover,.btn:hover{border-color:var(--mute)}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pri:hover{background:var(--acc);border-color:var(--acc);color:var(--on)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+
+/* nav */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;text-decoration:none;font-size:17px}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+.links{display:flex;gap:4px;margin-left:12px}
+.links a{text-decoration:none;color:var(--mute);padding:8px 10px;border-radius:8px;font-size:15px}
+.links a:hover{color:var(--ink);background:var(--bg2)}
+.nav .sp{flex:1}
+.k{font-family:"Geist Mono",monospace;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--mute)}
+@media(max-width:900px){.links{display:none}}
+@media(max-width:520px){#cmdBtn .lbl{display:none}}
+
+/* hero */
+.hero{position:relative;padding:72px 0 56px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:900px;height:900px;background:radial-gradient(closest-side,var(--glow),transparent 70%);pointer-events:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;position:relative}
+@media(max-width:960px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--mute);background:var(--card)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--glow)}
+.hero h1{margin:22px 0 18px}
+.hero h1 em{font-style:normal;color:var(--mute)}
+.lede{font-size:18px;color:var(--mute);max-width:560px}
+.aud{display:flex;flex-wrap:wrap;gap:6px;margin:28px 0 18px;padding:4px;border:1px solid var(--line);border-radius:12px;width:max-content;max-width:100%;background:var(--bg2)}
+.aud button{border:0;background:none;min-height:38px;padding:0 14px;color:var(--mute);border-radius:8px}
+.aud button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.audp{min-height:72px}
+
+/* booth */
+.booth{position:relative;background:color-mix(in srgb,var(--card) 68%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 30px 80px -40px rgba(0,0,0,.5)}
+.bhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.live{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.live .dot{background:var(--mute);box-shadow:none}
+.booth.on .live .dot{background:var(--acc);box-shadow:0 0 0 4px var(--glow);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.ring{position:relative;width:min(240px,62vw);aspect-ratio:1;margin:8px auto 18px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .tr{stroke:var(--line)}
+.ring .pr{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .num b{display:block;font-size:56px;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.topic{font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.3;min-height:56px;text-align:center}
+.tcat{text-align:center;margin-bottom:6px}
+.brow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.brow button{justify-content:center}
+.bars{display:flex;gap:3px;height:28px;align-items:center;justify-content:center;margin-top:14px}
+.bars span{width:4px;border-radius:2px;background:var(--line);height:6px;transition:height .2s}
+.booth.on .bars span{background:var(--acc)}
+.tip{margin-top:14px;font-size:14px;color:var(--mute);text-align:center;min-height:22px}
+
+/* sections */
+section{padding:96px 0;border-top:1px solid var(--line)}
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}
+.shead p{max-width:520px;color:var(--mute);font-size:17px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.stats div{padding:26px 24px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{display:block;font-size:clamp(32px,4vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+.stats b span{color:var(--acc)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.statsec{padding:0 0 96px;border:0}
+
+/* programmes */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:38px;border-radius:999px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--mute);transform:translateY(-2px)}
+.card .tag{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.card .tag i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.card p{color:var(--mute);font-size:15px}
+.card.hit{border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
+
+/* matcher */
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.match{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.q{margin-bottom:22px}
+.q h4{font-size:16px;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:40px;font-size:15px}
+.opts button[aria-pressed=true]{border-color:var(--acc);background:var(--glow);color:var(--ink)}
+.res h3{font-size:24px;margin:6px 0 10px}
+.res ol{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.res li{display:flex;gap:14px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px}
+.res li b{display:block}
+.res li span.n{flex:none;width:28px;height:28px;border-radius:8px;background:var(--bg2);display:grid;place-items:center;font-family:"Geist Mono",monospace;font-size:13px}
+.meter{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .4s}
+
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}}
+.tracks{display:grid;gap:8px}
+.tracks button{justify-content:flex-start;text-align:left;min-height:64px;padding:12px 16px;border-radius:12px;flex-direction:column;align-items:flex-start;gap:2px}
+.tracks button small{color:var(--mute);font-weight:400;font-size:14px}
+.tracks button[aria-selected=true]{border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
+.map{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.map svg{width:100%;height:auto;max-height:360px}
+.map .land{fill:var(--bg2);stroke:var(--line);stroke-width:1.5}
+.map .c circle{fill:var(--acc)}
+.map .c .halo{fill:var(--glow);transform-box:fill-box;transform-origin:center;animation:halo 2.4s infinite}
+.map .c text{fill:var(--ink);font:500 12px Geist,sans-serif}
+@keyframes halo{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:19px;height:2px;background:linear-gradient(90deg,var(--acc),var(--line))}
+.step{position:relative;padding-right:18px}
+.step .b{width:40px;height:40px;border-radius:50%;border:2px solid var(--acc);background:var(--bg);display:grid;place-items:center;font-family:"Geist Mono",monospace;font-size:13px;margin-bottom:16px}
+.step:first-child .b{background:var(--acc);color:#fff}
+.step p{color:var(--mute);font-size:15px;margin-top:6px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr);gap:22px}.steps::before{left:19px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--acc),var(--line))}.step{padding-left:60px;padding-right:0}.step .b{position:absolute;left:0;top:0}}
+
+/* colleges slider */
+.slider{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.slider article{flex:0 0 min(340px,82%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.slider article p{color:var(--mute);font-size:15px}
+.sctl{display:flex;gap:8px}
+.sctl button{width:44px;padding:0;justify-content:center}
+
+/* partners */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.big{background:var(--ink);color:var(--bg);border-radius:20px;padding:40px;display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+.big p{opacity:.72}
+.big .pri{background:var(--acc);border-color:var(--acc);color:#fff;width:max-content}
+.list{display:grid;gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+.list div{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;gap:16px}
+.list div:last-child{border:0}
+.list b{display:block}
+.list span.mono{color:var(--acc);padding-top:2px}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:500;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--mute);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);margin-top:12px;max-width:720px}
+
+/* join */
+.join{text-align:center;padding:120px 0;position:relative;overflow:hidden}
+.join::before{content:"";position:absolute;left:50%;top:0;width:1100px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--glow),transparent 70%)}
+.join>*{position:relative}
+.join h2{font-size:clamp(36px,6vw,64px);letter-spacing:-.035em}
+.join p{color:var(--mute);margin:16px auto 28px;max-width:520px;font-size:18px}
+.join .ctas{justify-content:center}
+footer{border-top:1px solid var(--line);padding:48px 0}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+.fgrid h4{font-size:14px;color:var(--mute);font-weight:500;margin-bottom:12px}
+.fgrid a{display:block;text-decoration:none;padding:4px 0;font-size:15px}
+.fgrid a:hover{color:var(--acc2)}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}}
+
+/* command palette */
+dialog{border:1px solid var(--line);border-radius:16px;padding:0;width:min(560px,92vw);background:var(--card);color:var(--ink);box-shadow:0 40px 120px -30px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(3px)}
+dialog input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:16px Geist,sans-serif;padding:18px 20px;outline:none}
+#cmdList{list-style:none;margin:0;padding:8px;max-height:360px;overflow:auto}
+#cmdList li{padding:12px 14px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+#cmdList li[aria-selected=true]{background:var(--bg2)}
+#cmdList li small{color:var(--mute)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;z-index:60;transition:transform .3s;max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
+/* globe */
+#globe{position:absolute;right:-6%;top:-4%;width:min(820px,72%);height:108%;z-index:0;cursor:grab;touch-action:pan-y}
+#globe:active{cursor:grabbing}
+.hgrid>*{position:relative;z-index:1}
+.gcap{position:absolute;right:20px;bottom:14px;z-index:1;font-size:13px;color:var(--mute)}
+@media(max-width:960px){#globe{width:100%;right:0;opacity:.45}.gcap{display:none}}
+
+/* coach */
+.coach{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;font-size:14px}
+.coach button{min-height:36px;font-size:14px;padding:0 12px}
+.coach button[aria-pressed=true]{border-color:var(--acc);background:var(--glow)}
+.trans{min-height:22px;text-align:center;font-size:14px;color:var(--mute);margin-top:8px;font-style:italic;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.score{display:none;margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg2)}
+.score.show{display:block}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sgrid div{background:var(--card);border-radius:10px;padding:10px;text-align:center}
+.sgrid b{display:block;font-size:24px;font-weight:600;letter-spacing:-.03em}
+.sgrid span{font-size:12px;color:var(--mute)}
+.score .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.score .row button{min-height:36px;font-size:14px}
+
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
+.svis{position:sticky;top:100px;align-self:start}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 30px 80px -50px rgba(0,0,0,.6)}
+.mtop{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.av{width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--acc) var(--p,0%),var(--line) 0);display:grid;place-items:center;transition:--p .6s}
+.av i{width:42px;height:42px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal;font-weight:600}
+.mrows{display:grid;gap:10px}
+.mrows div{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:10px;background:var(--bg2);font-size:15px;transition:background .3s}
+.mrows div.new{background:var(--glow)}
+.mrows b{font-weight:600}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;min-height:30px}
+.badges span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--acc);color:var(--acc2)}
+.chap{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .4s}
+.chap.act{opacity:1}
+.chap .mono{color:var(--acc2)}
+.chap h3{font-size:28px;margin:8px 0 10px;letter-spacing:-.02em}
+.chap p{color:var(--mute);font-size:17px;max-width:460px}
+@media(max-width:860px){.story{grid-template-columns:minmax(0,1fr);gap:20px}.svis{top:72px;z-index:5}.mcard{padding:14px}.mrows{grid-template-columns:repeat(2,minmax(0,1fr))}.mrows div{padding:8px 10px;font-size:13px}.mtop{margin-bottom:8px}.badges{display:none}.chap{min-height:52vh}}
+
+/* events */
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ev article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.ev .when{font-family:"Geist Mono",monospace;font-size:13px;color:var(--acc2)}
+.ev p{color:var(--mute);font-size:15px}
+.ev .who{margin-top:auto;font-size:13px;color:var(--mute)}
+
+/* brief builder */
+.builder{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.builder{grid-template-columns:minmax(0,1fr)}}
+.builder label{display:block;font-weight:500;margin:0 0 8px}
+.builder .f{margin-bottom:18px}
+.builder input[type=text]{width:100%;font:16px Geist,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.builder input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
+.out{white-space:pre-wrap;font:14px/1.6 "Geist Mono",monospace;background:var(--bg2);border-radius:12px;padding:18px;min-height:220px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="InteractUp home"><i aria-hidden="true">iU</i>InteractUp</a>
+    <nav class="links" aria-label="Main">
+      <a href="#programmes">Programmes</a>
+      <a href="#circle">Find your circle</a>
+      <a href="#projects">Live projects</a>
+      <a href="#colleges">Colleges</a>
+      <a href="#partners">Partners</a>
+      <a href="#events">Events</a>
+    </nav>
+    <span class="sp"></span>
+    <button id="cmdBtn" aria-label="Open quick search"><span class="lbl">Search</span><span class="k">⌘K</span></button>
+    <a class="btn pri" href="#join">Join free</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <span class="gcap">Drag the globe. Dots are members, arcs are live projects between cities.</span>
+  <div class="wrap hgrid">
+    <div>
+      <span class="pill"><span class="dot" aria-hidden="true"></span>6,000+ members across 45+ campuses, always free</span>
+      <h1>Start before<br>you feel ready. <em>Get great on the way.</em></h1>
+      <div class="aud" role="tablist" aria-label="I am">
+        <button role="tab" aria-selected="true" data-a="stu">Student</button>
+        <button role="tab" aria-selected="false" data-a="pro">Professional</button>
+        <button role="tab" aria-selected="false" data-a="col">College</button>
+        <button role="tab" aria-selected="false" data-a="brand">Brand or partner</button>
+        <button role="tab" aria-selected="false" data-a="fou">Founder</button>
+      </div>
+      <div class="audp" aria-live="polite"><p class="lede" id="audText"></p></div>
+      <div class="ctas" id="audCtas"></div>
+    </div>
+
+    <div class="booth" id="booth" aria-labelledby="boothTitle">
+      <div class="bhead">
+        <h3 id="boothTitle">Speak Booth</h3>
+        <span class="live"><span class="dot" aria-hidden="true"></span><span id="liveTxt">Ready</span></span>
+      </div>
+      <div class="tcat mono mute" id="tCat">Impromptu</div>
+      <p class="topic" id="topic" aria-live="polite"></p>
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" id="prog" cx="60" cy="60" r="52"/></svg>
+        <div class="num"><div><b id="secs">30</b><span class="mute mono">seconds</span></div></div>
+      </div>
+      <div class="bars" aria-hidden="true" id="bars"></div>
+      <div class="brow">
+        <button id="newT">New topic</button>
+        <button class="pri" id="go">Start speaking</button>
+      </div>
+      <p class="trans" id="trans" aria-live="off"></p>
+      <p class="tip" id="tip" role="status">Read the topic, take a breath, then talk for 30 seconds.</p>
+      <div class="coach"><span><b>AI coach</b> <span class="mute">counts your pace and filler words</span></span><button id="coachBtn" aria-pressed="false">Turn on</button></div>
+      <div class="score" id="score" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<section class="statsec" aria-label="InteractUp in numbers">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div><b data-to="6000">0<span>+</span></b><span class="mute">community members</span></div>
+      <div><b data-to="45">0<span>+</span></b><span class="mute">campuses reached</span></div>
+      <div><b data-to="120">0<span>+</span></b><span class="mute">speaking and debate showcases</span></div>
+      <div><b data-to="13">0</b><span class="mute">programmes under one roof</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="programmes">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div><h2>Thirteen ways to grow</h2><p>From your first nervous minute on stage to pitching a startup, every programme is free to join and run by people a step ahead of you.</p></div>
+      <div class="chips" id="chips" role="group" aria-label="Filter programmes"></div>
+    </div>
+    <div class="grid" id="progGrid"></div>
+  </div>
+</section>
+
+<section id="circle">
+  <div class="wrap">
+    <div class="shead reveal"><div><h2>Find your circle in three taps</h2><p>Tell us where you are and what you want. We point you to the programmes that fit, in the order to try them.</p></div></div>
+    <div class="match">
+      <div class="panel" id="quiz"></div>
+      <div class="panel res" id="result" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="shead reveal"><div><h2>Real work, in real cities</h2><p>Members leave the classroom and run paid-grade field projects for companies across India: audits, research and campus campaigns.</p></div></div>
+    <div class="proj">
+      <div class="tracks" role="tablist" aria-label="Project tracks" id="tracks"></div>
+      <div class="map" id="map"></div>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <div class="shead reveal"><div><h2>Your first 90 days</h2><p>Nobody starts as a leader. Scroll through how a new member usually grows, from a shaky first talk to running a chapter.</p></div></div>
+    <div class="story">
+      <div class="svis">
+        <div class="mcard" aria-live="polite">
+          <div class="mtop"><div class="av" id="av"><i>You</i></div><div><b id="mRole">New member</b><div class="mute mono" id="mDay">Day 1</div></div></div>
+          <div class="mrows" id="mRows"></div>
+          <div class="badges" id="mBadges"></div>
+        </div>
+      </div>
+      <div id="chaps"></div>
+    </div>
+  </div>
+</section>
+
+<section id="colleges">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div><h2>Bring a chapter to your campus</h2><p>Partner colleges get competitions, live projects, internships and international exposure for students in every stream.</p></div>
+      <div class="sctl"><button id="prev" aria-label="Previous benefit">←</button><button id="next" aria-label="Next benefit">→</button></div>
+    </div>
+    <div class="slider" id="slider" tabindex="0" aria-label="Chapter benefits"></div>
+    <div class="ctas" style="margin-top:24px"><a class="btn pri" href="#join" data-msg="college">Request chapter details</a></div>
+  </div>
+</section>
+
+<section id="partners">
+  <div class="wrap split">
+    <div class="big reveal">
+      <div>
+        <h2>Reach young India where it actually shows up</h2>
+        <p style="margin-top:14px;font-size:17px">Run a campus activation, a case league or a research sprint with a trained, multi-city student network that already shows up every week.</p>
+      </div>
+      <a class="btn pri" href="#join" data-msg="partner">Plan a collaboration</a>
+    </div>
+    <div class="list reveal" id="plist"></div>
+  </div>
+  <div class="wrap">
+    <div class="builder panel" id="builder">
+      <div>
+        <h3 style="font-size:22px;margin-bottom:6px">Build your collaboration brief</h3>
+        <p class="mute" style="margin-bottom:20px">Pick a few options and get a ready-to-send brief. It takes a minute and saves a round of emails.</p>
+        <div class="f"><label for="bOrg">Organisation</label><input type="text" id="bOrg" placeholder="Your company or brand" autocomplete="organization"></div>
+        <div class="f"><label>Goal</label><div class="opts" id="bGoal"></div></div>
+        <div class="f"><label for="bCamp">Campuses: <span id="bCampV">10</span></label><input type="range" id="bCamp" min="1" max="45" value="10"></div>
+        <div class="f"><label>Cities</label><div class="opts" id="bCity"></div></div>
+        <div class="f" style="margin:0"><label>Timeline</label><div class="opts" id="bTime"></div></div>
+      </div>
+      <div>
+        <div class="out" id="bOut" aria-live="polite"></div>
+        <div class="ctas" style="margin-top:12px"><button class="pri" id="bCopy">Copy brief</button><a class="btn" href="#join" data-msg="partner">Send to InteractUp</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div><h2>Always something on</h2><p>Regular formats you can join this month. Filter by who you are.</p></div>
+      <div class="chips" id="evChips" role="group" aria-label="Filter events"></div>
+    </div>
+    <div class="ev" id="evList"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="shead"><div><h2>Questions people ask first</h2></div></div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="wrap">
+    <h2>Your first 30 seconds<br>start here.</h2>
+    <p>Join the community, pick a circle and take the stage this weekend. No fees, no experience needed.</p>
+    <div class="ctas">
+      <a class="btn pri" href="#join" data-msg="join">Join the community</a>
+      <a class="btn" href="#top">Try the Speak Booth</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div><a class="logo" href="#top"><i aria-hidden="true">iU</i>InteractUp</a><p class="mute" style="margin-top:12px;max-width:320px;font-size:15px">A free national youth community for speaking, leadership and real-world projects.</p></div>
+    <div><h4>Explore</h4><a href="#programmes">Programmes</a><a href="#circle">Find your circle</a><a href="#path">Your first 90 days</a><a href="#events">Events</a></div>
+    <div><h4>Partner</h4><a href="#colleges">Colleges</a><a href="#partners">Brands</a><a href="#projects">Live projects</a></div>
+    <div><h4>Community</h4><a href="#join">Join free</a><a href="#faq">FAQ</a></div>
+  </div>
+  <div class="wrap mute" style="margin-top:32px;font-size:14px">Concept redesign made for the InteractUp Nexus National Hackathon, 2026.</div>
+</footer>
+
+<dialog id="cmd" aria-label="Quick search">
+  <input id="cmdIn" placeholder="Jump to a programme or section…" aria-label="Search" autocomplete="off">
+  <ul id="cmdList" role="listbox"></ul>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)};
+
+/* audiences */
+const AUD={
+ stu:{t:'Beat stage fear, practise debates every week, get CV and interview help, and earn real experience on live projects and internships.',c:[['Find your circle','#circle',1],['See programmes','#programmes']]},
+ pro:{t:'Meet people in your field through city meetups and domain circles, swap referrals and pick up projects and freelance work.',c:[['Join a city meetup','#join',1],['Browse circles','#programmes']]},
+ col:{t:'Open an official chapter and bring competitions, live projects, internships and international delegations to students in every stream.',c:[['Start a chapter','#colleges',1],['See benefits','#colleges']]},
+ brand:{t:'Work with a trained student network across 45+ campuses for activations, audits, research and case competitions.',c:[['Build a brief','#builder',1],['View project tracks','#projects']]},
+ fou:{t:'Test your idea with real users, pitch in friendly arenas, meet funding expos and find co-builders who ship.',c:[['Join the Start-Up Group','#programmes',1],['See events','#events']]}
+};
+const setAud=k=>{$$('.aud button').forEach(b=>b.setAttribute('aria-selected',b.dataset.a===k));$('#audText').textContent=AUD[k].t;$('#audCtas').innerHTML=AUD[k].c.map(([l,h,p])=>`<a class="btn ${p?'pri':''}" href="${h}">${l}</a>`).join('');try{localStorage.setItem('iu-aud',k)}catch(e){}};
+$$('.aud button').forEach(b=>b.addEventListener('click',()=>setAud(b.dataset.a)));
+$('.aud').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const bs=$$('.aud button'),i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true'),n=bs[(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length];n.focus();setAud(n.dataset.a)});
+let saved='stu';try{saved=localStorage.getItem('iu-aud')||'stu'}catch(e){}
+setAud(AUD[saved]?saved:'stu');
+
+/* speak booth */
+const TOPICS=[['Impromptu','If your hometown had a slogan, what should it be?'],['Debate','Should every college make public speaking a graded subject?'],['Story','Tell us about a small moment that changed your mind.'],['Impromptu','Convince us to try one hobby this weekend.'],['Debate','Is it better to be a specialist or a generalist at 21?'],['Pitch','Pitch an app that fixes one problem on your campus.'],['Story','Describe the best teacher you have had, without naming them.'],['Impromptu','What would you change about the way exams work?'],['Debate','Remote internships teach as much as office ones. Agree?'],['Pitch','Sell us the last thing you bought in 30 seconds.']];
+const TIPS=['Open with one bold sentence.','Pause instead of saying “um”.','Give one example, not three.','Look up, slow down, smile.','End with a line people can repeat.'];
+const R=52,C=2*Math.PI*R,prog=$('#prog');prog.style.strokeDasharray=C;prog.style.strokeDashoffset=0;
+$('#bars').innerHTML=Array.from({length:24},()=>'<span></span>').join('');
+let ti=Math.floor(Math.random()*TOPICS.length),timer=null,left=30,tick=0;
+const showTopic=()=>{const[c,t]=TOPICS[ti];$('#tCat').textContent=c;$('#topic').textContent=t};
+/* AI coach: browser speech recognition + mic level, nothing stored */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const FILL=['um','umm','uh','uhh','basically','actually','literally','you know','kind of','sort of','i mean'];
+let coach=false,stream=null,an=null,actx=null,rec=null,finalTxt='',liveTxt='',t0=0;
+const countFill=s=>{const t=' '+s.toLowerCase().replace(/[^a-z' ]/g,' ')+' ';return FILL.reduce((n,f)=>n+(t.split(' '+f+' ').length-1),0)};
+const wc=s=>(s.trim().match(/\S+/g)||[]).length;
+$('#coachBtn').addEventListener('click',async()=>{const b=$('#coachBtn');
+ if(coach){coach=false;b.setAttribute('aria-pressed','false');b.textContent='Turn on';stream&&stream.getTracks().forEach(t=>t.stop());stream=null;an=null;actx&&actx.close().catch(()=>{});actx=null;return}
+ if(!SR||!navigator.mediaDevices){$('#tip').textContent='This browser has no speech recognition. Open the site in Chrome or Edge to use the coach.';return}
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:true});actx=new (window.AudioContext||window.webkitAudioContext)();an=actx.createAnalyser();an.fftSize=64;actx.createMediaStreamSource(stream).connect(an);coach=true;b.setAttribute('aria-pressed','true');b.textContent='On';$('#tip').textContent='Coach on. Your speech is turned into text by your browser and never saved by InteractUp.'}
+ catch(e){$('#tip').textContent='Microphone access isn’t available here. Allow the mic in your browser to use the coach.'}});
+const levels=()=>{if(!an)return null;const d=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(d);return d};
+const startRec=()=>{finalTxt='';liveTxt='';$('#trans').textContent='';if(!coach||!SR)return;try{rec=new SR();rec.lang='en-IN';rec.continuous=true;rec.interimResults=true;
+ rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)finalTxt+=r[0].transcript+' ';else interim+=r[0].transcript}liveTxt=interim;const all=(finalTxt+liveTxt).trim().split(/\s+/);$('#trans').textContent='“'+all.slice(-9).join(' ')+'”'};
+ rec.onend=()=>{if(timer)try{rec.start()}catch(e){}};rec.start()}catch(e){rec=null}};
+const stopRec=()=>{if(rec){const r=rec;rec=null;r.onend=null;try{r.stop()}catch(e){}}};
+const scoreCard=(secs)=>{const el=$('#score');
+ if(coach&&SR){const txt=(finalTxt+liveTxt).trim(),w=wc(txt),f=countFill(txt),wpm=secs>3?Math.round(w/(secs/60)):0;
+  const pace=wpm<100?'A little slow. Try shorter pauses.':wpm>170?'Fast. Breathe between ideas.':'Clear, steady pace.';
+  const s=Math.max(0,Math.min(100,Math.round(100-Math.abs(wpm-140)*.45-f*7-(w<20?25:0))));
+  el.innerHTML=`<b>Your coach report</b><div class="sgrid"><div><b>${wpm}</b><span>words per min</span></div><div><b>${f}</b><span>filler words</span></div><div><b>${s}</b><span>score / 100</span></div></div><p class="mute" style="font-size:14px">${w<5?'I couldn’t hear much. Check your mic and try again.':pace+(f?' Swap fillers for a short pause.':' No fillers, great control.')}</p><div class="row"><button id="again" class="pri">Try another topic</button><button id="share">Copy my result</button></div>`;
+  el._txt=`I scored ${s}/100 on the InteractUp Speak Booth: ${wpm} wpm, ${f} filler words. Your turn?`}
+ else{el.innerHTML=`<b>How did that feel?</b><div class="row" id="feel"><button data-f="0">Shaky</button><button data-f="1">Okay</button><button data-f="2">Strong</button></div><p class="mute" style="font-size:14px;margin-top:10px" id="feelTxt">Turn on the AI coach next time for pace and filler-word feedback.</p><div class="row"><button id="again" class="pri">Try another topic</button></div>`;
+  el._txt=''}
+ el.classList.add('show');
+ $('#again').addEventListener('click',()=>{el.classList.remove('show');$('#newT').click();start()});
+ $('#share')&&$('#share').addEventListener('click',()=>{navigator.clipboard.writeText(el._txt).then(()=>toast('Copied. Paste it anywhere.'),()=>toast(el._txt))});
+ $('#feel')&&$('#feel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#feelTxt').textContent=['Totally normal on day one. A Fluency Session is the fastest fix.','Good start. A weekend debate will push you further.','Nice. Try a debate round or an InspireTalk next.'][+b.dataset.f]})};
+const stop=(done)=>{clearInterval(timer);timer=null;stopRec();$('#booth').classList.remove('on');$('#go').textContent='Start speaking';$('#liveTxt').textContent=done?'Nice work':'Ready';$$('#bars span').forEach(s=>s.style.height='6px');
+ if(done){$('#tip').textContent='That was your first rep. Members do this every weekend, together.';scoreCard(30)}
+ else if(coach&&t0&&(Date.now()-t0)>5000)scoreCard((Date.now()-t0)/1000)};
+const start=()=>{left=30;tick=0;t0=Date.now();$('#score').classList.remove('show');$('#booth').classList.add('on');$('#go').textContent='Stop';$('#liveTxt').textContent='Live';$('#tip').textContent=TIPS[0];startRec();
+ const upd=()=>{$('#secs').textContent=Math.ceil(left);prog.style.strokeDashoffset=C*(1-left/30)};upd();
+ timer=setInterval(()=>{left-=.25;tick++;upd();const lv=levels(),bs=$$('#bars span');if(lv)bs.forEach((s,i)=>s.style.height=(6+lv[(i%lv.length)]/255*22)+'px');else if(!reduce)bs.forEach(s=>s.style.height=(6+Math.random()*22)+'px');if(tick%24===0)$('#tip').textContent=TIPS[(tick/24)%TIPS.length];if(left<=0){$('#secs').textContent='0';stop(true)}},250)};
+$('#go').addEventListener('click',()=>timer?stop(false):start());
+$('#newT').addEventListener('click',()=>{ti=(ti+1+Math.floor(Math.random()*(TOPICS.length-1)))%TOPICS.length;showTopic();if(timer)stop(false);left=30;$('#secs').textContent='30';prog.style.strokeDashoffset=0});
+showTopic();
+
+/* stats count-up */
+const count=el=>{const to=+el.dataset.to,sp=el.querySelector('span');const fmt=n=>n.toLocaleString('en-IN');if(reduce){el.firstChild.nodeValue=fmt(to);return}let s=null;const f=t=>{s??=t;const p=Math.min((t-s)/1200,1),v=Math.round(to*(1-(1-p)**3));el.firstChild.nodeValue=fmt(v);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+/* programmes */
+const CATS={stage:['Stage & soft skills','#ff4d2e'],career:['Careers & hard skills','#3b82f6'],build:['Projects & startups','#22a06b'],care:['Wellbeing & global','#c084fc']};
+const PROG=[
+ ['Core Student Community','stage','Mock interviews, national speaking contests and peer learning across every stream.'],
+ ['Fluency Sessions','stage','Small weekly batches, impromptu debates and skill circles that take the fear out of speaking.'],
+ ['Theatre Group','stage','Acting, storytelling and scriptwriting meetups that build voice and presence.'],
+ ['InspireTalk','stage','Candid sessions where founders and senior leaders share what really worked.'],
+ ['InteractUp Professionals','career','City and industry meetups for jobs, referrals and career moves.'],
+ ['Mind Nutrients','career','An invite-only peer group on valuations, AI tools and business strategy.'],
+ ['LinkedIn Branding','career','Profile reviews, CV feedback and help growing a professional audience.'],
+ ['Live Projects','build','Multi-city audits, market research and corporate assignments done in the field.'],
+ ['Blueprint Syndicate','build','Design business models, prototype ideas and test them with real users.'],
+ ['Start-Up Group','build','Pitch arenas, funding expos and introductions for early founders.'],
+ ['Connect Circle','care','Warm groups of 10 to 12 where strangers become friends and stress gets lighter.'],
+ ['InteractUp Social','care','School and neighbourhood drives for education support and civic impact.'],
+ ['InteractUp International','care','Monthly youth meets with delegates from other countries.']];
+let cat='all';
+$('#chips').innerHTML=[['all','All 13'],...Object.entries(CATS).map(([k,[l]])=>[k,l])].map(([k,l])=>`<button data-c="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
+const drawProg=(hits=[])=>{$('#progGrid').innerHTML=PROG.filter(p=>cat==='all'||p[1]===cat).map(([n,c,d])=>`<article class="card${hits.includes(n)?' hit':''}"><span class="tag"><i style="background:${CATS[c][1]}"></i>${CATS[c][0]}</span><h3>${n}</h3><p>${d}</p></article>`).join('')};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawProg()});
+drawProg();
+
+/* matcher */
+const QS=[['I am a…','who',[['Student','stu'],['Working professional','pro'],['Founder or builder','fou']]],
+ ['I want to…','want',[['Speak with confidence','speak'],['Grow my career','career'],['Build something','build'],['Meet good people','people']]],
+ ['I can give…','time',[['1 hour a week','low'],['A weekend a month','mid'],['As much as it takes','high']]]];
+const ans={who:'stu',want:'speak',time:'low'};
+$('#quiz').innerHTML=QS.map(([h,k,o])=>`<div class="q"><h4>${h}</h4><div class="opts" data-k="${k}">${o.map(([l,v])=>`<button data-v="${v}" aria-pressed="${ans[k]===v}">${l}</button>`).join('')}</div></div>`).join('')+'<p class="mute" style="font-size:14px">Your picks stay in this browser.</p>';
+const recs=()=>{const s={};PROG.forEach(([n])=>s[n]=0);const add=(n,v)=>s[n]+=v;
+ const W={speak:{'Fluency Sessions':5,'Core Student Community':4,'Theatre Group':3,'InspireTalk':2},career:{'InteractUp Professionals':5,'LinkedIn Branding':4,'Mind Nutrients':3,'Core Student Community':2},build:{'Blueprint Syndicate':5,'Start-Up Group':4,'Live Projects':4,'Mind Nutrients':2},people:{'Connect Circle':5,'InteractUp International':3,'Theatre Group':3,'InteractUp Social':2}};
+ Object.entries(W[ans.want]).forEach(([n,v])=>add(n,v));
+ if(ans.who==='stu'){add('Core Student Community',2);add('Live Projects',1)}
+ if(ans.who==='pro'){add('InteractUp Professionals',3);add('Mind Nutrients',1)}
+ if(ans.who==='fou'){add('Start-Up Group',3);add('Blueprint Syndicate',2)}
+ if(ans.time==='high'){add('Live Projects',3);add('InteractUp International',1)}
+ if(ans.time==='low'){add('Fluency Sessions',1);add('Connect Circle',1)}
+ return Object.entries(s).sort((a,b)=>b[1]-a[1]).slice(0,3)};
+const LABEL={speak:'The Stage Circle',career:'The Career Circle',build:'The Builders Circle',people:'The Connect Circle'};
+const drawRes=()=>{const r=recs(),max=r[0][1];$('#result').innerHTML=`<span class="mono mute">Your match</span><h3>${LABEL[ans.want]}</h3><p class="mute">Start with the first one this week. Add the next when it feels easy.</p><ol>${r.map(([n,v],i)=>{const p=PROG.find(x=>x[0]===n);return`<li><span class="n">${i+1}</span><div style="flex:1"><b>${n}</b><span class="mute" style="font-size:15px">${p[2]}</span><div class="meter"><i style="width:${Math.round(v/max*100)}%"></i></div></div></li>`}).join('')}</ol><div class="ctas" style="margin-top:18px"><a class="btn pri" href="#join" data-msg="circle">Join this circle</a><a class="btn" href="#programmes" id="showAll">Highlight in programmes</a></div>`;
+ $('#showAll').addEventListener('click',()=>{cat='all';$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c==='all'));drawProg(r.map(x=>x[0]))})};
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentElement.dataset.k;ans[k]=b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));try{localStorage.setItem('iu-ans',JSON.stringify(ans))}catch(e){}drawRes()});
+try{const a=JSON.parse(localStorage.getItem('iu-ans')||'null');if(a){Object.assign(ans,a);$$('#quiz .opts').forEach(o=>o.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',ans[o.dataset.k]===b.dataset.v)))}}catch(e){}
+drawRes();
+
+/* projects */
+const CITY={Delhi:[150,92],Mumbai:[92,232],Pune:[108,248],Bengaluru:[150,320],Kolkata:[300,180],Hyderabad:[160,268],Chennai:[186,318],Jaipur:[118,122],Lucknow:[200,118],Ahmedabad:[80,182]};
+const TR=[['Mystery audit','Customer experience checks at stores and branches',['Delhi','Mumbai','Bengaluru','Pune','Kolkata'],'Trained student observers visit outlets as everyday customers and report on service quality and compliance.'],
+ ['Fixed asset audit','Verifying, tagging and locating physical assets',['Delhi','Mumbai','Hyderabad','Chennai'],'Teams walk sites, match assets to records and flag anything missing or misplaced.'],
+ ['Stock audit','Counting warehouse and retail inventory',['Mumbai','Pune','Ahmedabad','Jaipur'],'Members run physical counts and reconcile them with the company’s books.'],
+ ['Market & youth research','Field surveys and youth consumer insight',['Delhi','Lucknow','Kolkata','Bengaluru','Jaipur'],'Primary surveys, retail checks and focus groups with young people across tier 1 to 3 cities.'],
+ ['Campus activation','Launches and awareness drives across 45+ campuses',['Delhi','Bengaluru','Hyderabad','Chennai','Pune','Kolkata'],'Product launches, sampling and awareness campaigns run by students who know their own campus.'],
+ ['Corporate collaborations','Case leagues and managed competitions',['Mumbai','Bengaluru','Delhi'],'Custom competitions and case leagues designed and run end to end for partner companies.']];
+const INDIA='M120 30 L160 22 L190 50 L178 80 L215 98 L262 120 L320 140 L340 170 L300 205 L268 196 L240 220 L212 262 L196 300 L186 336 L160 360 L140 340 L124 300 L104 262 L80 236 L62 206 L70 180 L58 160 L84 142 L104 112 L100 80 Z';
+let tsel=0;
+$('#tracks').innerHTML=TR.map(([n,s],i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}"><b>${n}</b><small>${s}</small></button>`).join('');
+const drawMap=()=>{const[n,,cs,d]=TR[tsel];$('#map').innerHTML=`<div><span class="mono mute">${cs.length} cities · past and active</span><h3 style="margin-top:6px">${n}</h3><p class="mute" style="margin-top:6px">${d}</p></div><svg viewBox="0 0 400 380" role="img" aria-label="${n} cities: ${cs.join(', ')}"><path class="land" d="${INDIA}"/>${cs.map(c=>{const[x,y]=CITY[c];return`<g class="c"><circle class="halo" cx="${x}" cy="${y}" r="14"/><circle cx="${x}" cy="${y}" r="5"/><text x="${x+10}" y="${y+4}">${c}</text></g>`}).join('')}</svg><p class="mute" style="font-size:13px">Map is a simplified sketch, not to scale.</p>`};
+$('#tracks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tsel=+b.dataset.i;$$('#tracks button').forEach(x=>x.setAttribute('aria-selected',x===b));drawMap()});
+drawMap();
+
+/* story: scroll-driven member card */
+const CH=[
+ {d:'Day 1',r:'New member',p:10,h:'The first 30 seconds',t:'You join free and take the Speak Booth. Your voice shakes a little. Nobody minds, and that is the point.',s:{Talks:'1',Circle:'—',Projects:'0',Network:'12 people'},b:[]},
+ {d:'Week 2',r:'Circle member',p:30,h:'You find your people',t:'The matcher puts you in a Fluency batch of four. Every weekend you speak, listen and get one honest note back.',s:{Talks:'6',Circle:'Fluency',Projects:'0',Network:'40 people'},b:['First talk']},
+ {d:'Week 5',r:'Debater',p:52,h:'Your first badge',t:'You enter an impromptu round with a surprise topic. Two minutes, a real audience, and a certified badge at the end.',s:{Talks:'14',Circle:'Fluency',Projects:'0',Network:'90 people'},b:['First talk','Impromptu badge']},
+ {d:'Week 9',r:'Field associate',p:76,h:'Real work, real city',t:'You join a live project team for a company, run field visits and present findings. It goes on your CV with a reference.',s:{Talks:'22',Circle:'Fluency',Projects:'1 live',Network:'180 people'},b:['First talk','Impromptu badge','Live project']},
+ {d:'Day 90',r:'Chapter lead',p:100,h:'Now you open the door',t:'You start a chapter on your campus and welcome the next nervous first-timer. That is how 6,000+ members happened.',s:{Talks:'30+',Circle:'Lead',Projects:'2',Network:'300+ people'},b:['First talk','Impromptu badge','Live project','Chapter lead']}];
+$('#chaps').innerHTML=CH.map((c,i)=>`<div class="chap" data-i="${i}"><span class="mono">${c.d}</span><h3>${c.h}</h3><p>${c.t}</p></div>`).join('');
+let prevS=null;
+const setChap=i=>{const c=CH[i];$$('.chap').forEach(x=>x.classList.toggle('act',+x.dataset.i===i));$('#mRole').textContent=c.r;$('#mDay').textContent=c.d;$('#av').style.setProperty('--p',c.p+'%');
+ $('#mRows').innerHTML=Object.entries(c.s).map(([k,v])=>`<div class="${prevS&&prevS[k]!==v?'new':''}"><span class="mute">${k}</span><b>${v}</b></div>`).join('');
+ $('#mBadges').innerHTML=c.b.map(b=>`<span>${b}</span>`).join('');prevS=c.s};
+setChap(0);
+const cio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)setChap(+en.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
+$$('.chap').forEach(c=>cio.observe(c));
+
+/* events (recurring formats, no invented dates) */
+const EV=[['Weekend impromptu & debates','Every weekend · online','Surprise topics, two-minute rounds and a friendly room.',['stu','pro']],
+ ['Fluency batches','Weekly · groups of four','Small coached groups that build confidence fast.',['stu','pro']],
+ ['Connect Circle mixer','Regular sessions','Games and stories in groups of 10 to 12. Come alone, leave with friends.',['stu','pro','com']],
+ ['InteractUp International','Monthly · online','Youth delegates from other countries meet to talk and collaborate.',['stu','com']],
+ ['InspireTalk','Regular · speaker sessions','Founders and senior leaders on what really worked.',['stu','pro','fou']],
+ ['Pitch & idea testing','Through the year','Pitch arenas and live tests of new ideas with real users.',['fou']],
+ ['Campus competitions','Through the year · partner colleges','Speaking, case and leadership contests on campus.',['stu','col']],
+ ['Professional city meetups','Regular · by city','Networking and referrals across industries.',['pro']]];
+const EVC=[['all','Everyone'],['stu','Students'],['pro','Professionals'],['col','Colleges'],['fou','Founders'],['com','Communities']];
+let evc='all';
+$('#evChips').innerHTML=EVC.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
+const drawEv=()=>{$('#evList').innerHTML=EV.filter(e=>evc==='all'||e[3].includes(evc)).map(([h,w,p,a])=>`<article><span class="when">${w}</span><h3>${h}</h3><p>${p}</p><span class="who">For ${a.map(x=>EVC.find(y=>y[0]===x)[1].toLowerCase()).join(', ')}</span></article>`).join('')};
+$('#evChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;evc=b.dataset.c;$$('#evChips button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawEv()});
+drawEv();
+
+/* partner brief builder */
+const B={goal:'Campus activation',city:['Delhi','Bengaluru'],time:'1 month'};
+const opt=(id,list,key,multi)=>{const el=$(id);el.innerHTML=list.map(v=>`<button data-v="${v}" aria-pressed="${multi?B[key].includes(v):B[key]===v}">${v}</button>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(multi){B[key]=B[key].includes(v)?B[key].filter(x=>x!==v):[...B[key],v];b.setAttribute('aria-pressed',B[key].includes(v))}else{B[key]=v;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}brief()})};
+opt('#bGoal',['Campus activation','Field audit','Youth research','Case league'],'goal');
+opt('#bCity',['Delhi','Mumbai','Bengaluru','Pune','Hyderabad','Chennai','Kolkata','Tier-2/3 cities'],'city',1);
+opt('#bTime',['2 weeks','1 month','A quarter'],'time');
+const brief=()=>{const org=$('#bOrg').value.trim()||'Our team',n=$('#bCamp').value;$('#bCampV').textContent=n;
+ $('#bOut').textContent=`Hello InteractUp team,\n\n${org} would like to run ${({'Campus activation':'a campus activation','Field audit':'a field audit','Youth research':'a youth research project','Case league':'a case league'})[B.goal]} with InteractUp.\n\nScope: about ${n} campus${n>1?'es':''}${B.city.length?' in '+B.city.join(', '):''}.\nTimeline: ${B.time}.\n\nCould you share how you would run this, the team you would assign and next steps?\n\nThanks,\n${org}`};
+$('#bOrg').addEventListener('input',brief);$('#bCamp').addEventListener('input',brief);brief();
+$('#bCopy').addEventListener('click',()=>navigator.clipboard.writeText($('#bOut').textContent).then(()=>toast('Brief copied.'),()=>toast('Select the text to copy it.')));
+
+/* 3D globe: canvas, no library */
+{const cv=$('#globe'),g=cv.getContext('2d');let W=0,H=0,dpr=1,ink='#ededef',rotY=-2.93,rotX=.38,vy=reduce?0:.0016,drag=null,fr=0,vis=true;
+ const P=[],N=1100,ga=Math.PI*(3-Math.sqrt(5));for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=ga*i;P.push([Math.cos(t)*r,y,Math.sin(t)*r])}
+ const ll=(la,lo)=>{la*=Math.PI/180;lo*=Math.PI/180;return[Math.cos(la)*Math.cos(lo),-Math.sin(la),Math.cos(la)*Math.sin(lo)]};
+ const HUB={Delhi:[28.6,77.2],Mumbai:[19.1,72.9],Bengaluru:[12.97,77.6],Kolkata:[22.6,88.4],Pune:[18.5,73.9],Hyderabad:[17.4,78.5],Chennai:[13.1,80.3],Jaipur:[26.9,75.8],Lucknow:[26.8,80.9],London:[51.5,-.1],Dubai:[25.2,55.3],Singapore:[1.35,103.8]};
+ const HV=Object.fromEntries(Object.entries(HUB).map(([k,v])=>[k,ll(...v)]));
+ const ARC=[['Delhi','Mumbai'],['Delhi','Kolkata'],['Mumbai','Bengaluru'],['Bengaluru','Chennai'],['Hyderabad','Pune'],['Delhi','Lucknow'],['Jaipur','Mumbai'],['Delhi','London'],['Mumbai','Dubai'],['Chennai','Singapore'],['Kolkata','Hyderabad']];
+ const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ink=getComputedStyle(document.body).color};
+ const ro=new ResizeObserver(size);ro.observe(cv);
+ const tr=v=>{let[x,y,z]=v;const cy=Math.cos(rotY),sy=Math.sin(rotY);[x,z]=[x*cy-z*sy,x*sy+z*cy];const cx=Math.cos(rotX),sx=Math.sin(rotX);[y,z]=[y*cx-z*sx,y*sx+z*cx];return[x,y,z]};
+ const pr=(v,R,cx,cy)=>{const s=2.6/(2.6+v[2]);return[cx+v[0]*R*s,cy+v[1]*R*s,s]};
+ const slerp=(a,b,t)=>{const d=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]))),s=Math.sin(d)||1,k1=Math.sin((1-t)*d)/s,k2=Math.sin(t*d)/s,l=1+.22*Math.sin(Math.PI*t)*Math.min(1,d);return[(a[0]*k1+b[0]*k2)*l,(a[1]*k1+b[1]*k2)*l,(a[2]*k1+b[2]*k2)*l]};
+ const draw=()=>{if(!vis){requestAnimationFrame(draw);return}fr++;if(fr%90===0)ink=getComputedStyle(document.body).color;
+  if(!drag)rotY+=vy;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);const R=Math.min(W,H)*.46,cx=W*.52,cy=H*.5;
+  g.fillStyle=ink;for(const p of P){const v=tr(p);if(v[2]>.35)continue;const[x,y,s]=pr(v,R,cx,cy);g.globalAlpha=Math.max(.05,(.9-v[2])*.38);g.fillRect(x,y,1.3*s,1.3*s)}
+  const tm=performance.now()/1000;g.lineWidth=1.4;
+  ARC.forEach(([a,b],i)=>{const A=HV[a],Bv=HV[b],ph=((tm*.35+i*.27)%1.6);g.beginPath();let on=false;for(let k=0;k<=40;k++){const t=k/40;if(!reduce&&t>ph)break;const v=tr(slerp(A,Bv,t));if(v[2]>.1){on=false;continue}const[x,y]=pr(v,R,cx,cy);on?g.lineTo(x,y):g.moveTo(x,y);on=true}g.strokeStyle='#ff4d2e';g.globalAlpha=.85;g.stroke()});
+  Object.values(HV).forEach(h=>{const v=tr(h);if(v[2]>.1)return;const[x,y,s]=pr(v,R,cx,cy);g.globalAlpha=1;g.fillStyle='#ff4d2e';g.beginPath();g.arc(x,y,3*s,0,7);g.fill();g.globalAlpha=.18;g.beginPath();g.arc(x,y,(7+3*Math.sin(tm*3))*s,0,7);g.fill()});
+  g.globalAlpha=1;if(!reduce||drag||fr<2)requestAnimationFrame(draw)};
+ const gio=new IntersectionObserver(es=>{vis=es[0].isIntersecting});gio.observe(cv);
+ cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,rotY,rotX];cv.setPointerCapture(e.pointerId);if(reduce)requestAnimationFrame(draw)});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;rotY=drag[2]+(e.clientX-drag[0])*.008;rotX=Math.max(-1.2,Math.min(1.2,drag[3]+(e.clientY-drag[1])*.006))});
+ cv.addEventListener('pointerup',()=>{drag=null});cv.addEventListener('pointercancel',()=>{drag=null});
+ size();requestAnimationFrame(draw)}
+
+/* colleges */
+const BEN=[['Skill & leadership','Campus competitions','Structured contests that build speaking, leadership and teamwork.'],['Campus R&D','Research partnership','Work with InteractUp on new student-support methods and roll out what works.'],['Campus impact','Live projects on campus','Industry projects shaped around your campus and its students.'],['Career pathways','Curated internships','Internships that fit your calendar, across engineering, medicine, law, management, commerce and arts.'],['Global exposure','International delegations','Selected students join monthly meets with delegates from other countries.'],['Flagship cohorts','Immersion programmes','Structured immersions, such as city editions, for partner campuses.'],['And more','New benefits as they launch','Partner colleges hear first about new summits, initiatives and opportunities.']];
+$('#slider').innerHTML=BEN.map(([t,h,p])=>`<article><span class="mono mute">${t}</span><h3>${h}</h3><p>${p}</p></article>`).join('');
+const sl=$('#slider'),go=d=>{const w=sl.querySelector('article').getBoundingClientRect().width+12;sl.scrollBy({left:d*w,behavior:reduce?'auto':'smooth'})};
+$('#prev').addEventListener('click',()=>go(-1));$('#next').addEventListener('click',()=>go(1));
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+
+/* partners */
+const PL=[['Campus activation','Launch a product or campaign on many campuses at once, run by local students.'],['Field audits','Mystery, stock and asset audits across Indian cities.'],['Youth research','Surveys and insight straight from the people you want to reach.'],['Case leagues','Branded competitions that find and test strong young talent.']];
+$('#plist').innerHTML=PL.map(([b,p],i)=>`<div><span class="mono">0${i+1}</span><span><b>${b}</b><span class="mute" style="font-size:15px">${p}</span></span></div>`).join('');
+
+/* faq */
+const FAQ=[['Is it really free?','Yes. Clubs, debates, circles and most programmes cost nothing. A few specialised services are clearly marked if they are paid.'],['Who can join?','Students from every stream, working professionals and founders, in India and abroad.'],['I am scared of public speaking. Is this for me?','That is exactly who it is for. Most members start with a 30-second talk in a friendly room and build from there.'],['How do colleges or companies partner?','Use the chapter or collaboration buttons on this page and the team gets back to you with options.']];
+$('#faqList').innerHTML=FAQ.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* CTA links: InteractUp fills these with its official forms and channels */
+const LINKS={join:'',college:'',partner:'',circle:''};
+const MSG={join:'In the live site, this opens the official community sign-up.',college:'In the live site, this opens the chapter request form.',partner:'In the live site, this opens the partnership form.',circle:'In the live site, this takes you to this circle’s sign-up.'};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-msg]');if(!a)return;const k=a.dataset.msg;if(LINKS[k]){e.preventDefault();location.href=LINKS[k]}else toast(MSG[k])});
+
+/* command palette */
+const CMD=[['Speak Booth','#top','Try it'],['Programmes','#programmes','Section'],['Find your circle','#circle','Quiz'],['Live projects','#projects','Section'],['Your first 90 days','#path','Story'],['Events','#events','Section'],['Collaboration brief','#builder','Tool'],['AI speaking coach','#top','Try it'],['College chapters','#colleges','Section'],['Partners','#partners','Section'],['FAQ','#faq','Section'],['Join free','#join','Action'],...PROG.map(p=>[p[0],'#programmes',CATS[p[1]][0]])];
+const dlg=$('#cmd'),inp=$('#cmdIn'),ul=$('#cmdList');let sel=0,vis=CMD;
+const drawCmd=()=>{const q=inp.value.toLowerCase().trim();vis=CMD.filter(c=>c[0].toLowerCase().includes(q)||c[2].toLowerCase().includes(q));sel=Math.min(sel,Math.max(vis.length-1,0));ul.innerHTML=vis.length?vis.map((c,i)=>`<li role="option" aria-selected="${i===sel}" data-i="${i}">${c[0]}<small>${c[2]}</small></li>`).join(''):'<li>No matches</li>'};
+const openCmd=()=>{inp.value='';sel=0;drawCmd();dlg.showModal();inp.focus()};
+const pick=i=>{const c=vis[i];if(!c)return;dlg.close();location.hash=c[1].slice(1);const el=document.querySelector(c[1]);el&&el.scrollIntoView({behavior:reduce?'auto':'smooth'});if(c[1]==='#programmes'&&c[2]!=='Section'){cat='all';$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c==='all'));drawProg([c[0]])}};
+$('#cmdBtn').addEventListener('click',openCmd);
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();dlg.open?dlg.close():openCmd()}});
+inp.addEventListener('input',()=>{sel=0;drawCmd()});
+inp.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,vis.length-1);drawCmd()}if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);drawCmd()}if(e.key==='Enter'){e.preventDefault();pick(sel)}});
+ul.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');li&&pick(+li.dataset.i)});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');en.target.querySelectorAll('[data-to]').forEach(count);io.unobserve(en.target)}}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
